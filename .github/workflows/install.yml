@@ -1,0 +1,36 @@
+name: Install from the public gem source
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  install:
+    timeout-minutes: 12
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, ruby: '3.2', platform: x86_64-linux }
+          - { os: ubuntu-24.04, ruby: '3.4', platform: x86_64-linux }
+          - { os: ubuntu-24.04, ruby: '4.0', platform: x86_64-linux }
+          - { os: ubuntu-24.04-arm, ruby: '3.4', platform: aarch64-linux }
+          - { os: macos-26, ruby: '3.4', platform: arm64-darwin }
+          - { os: macos-15-intel, ruby: '3.4', platform: x86_64-darwin }
+          - { os: windows-2025, ruby: '3.4', platform: x64-mingw-ucrt }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: ${{ matrix.ruby }}
+      - name: Install the example using the released Bundler index
+        working-directory: examples
+        env:
+          BUNDLE_PATH: vendor/bundle
+          BUNDLE_DISABLE_SHARED_GEMS: 'true'
+        run: |
+          bundle --version
+          bundle install
+          bundle exec ruby ../script/check_install.rb
