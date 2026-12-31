@@ -1,0 +1,32 @@
+{
+  "version": "0.3.1",
+  "engine": "2.5.62",
+  "source": "https://github.com/fullbleed-engine/fullbleed-official/tree/67a660adf2fb87047fef299baa55ef55d4fbac1f/packages/fullbleed-print",
+  "platforms": {
+    "arm64-darwin": {
+      "archive": "fullbleed-print-0.3.1-macos-arm64.tar.gz",
+      "sha256": "8583591682a76bc856c6fa5408bd8328dfa046418db68089724b5ea5d85cb400",
+      "executable": "a748294c40e993fadebcaaaa1234ddf8347f525a314083a8de6c625b93d69bb4"
+    },
+    "aarch64-linux": {
+      "archive": "fullbleed-print-0.3.1-linux-arm64.tar.gz",
+      "sha256": "a00a7001a5da9bd146746d3c1ad8335bdf6f181e8e90d03103af26d8e6db5e28",
+      "executable": "9195a671f66ebfa5b920b5272c52d2d37d001e94addb380882d29f744aff80f8"
+    },
+    "x86_64-darwin": {
+      "archive": "fullbleed-print-0.3.1-macos-x86_64.tar.gz",
+      "sha256": "b42c736cf0f00630b6c21ec81280a330017ed16511679d49719a6f092f1cd2b1",
+      "executable": "445a5f990c2f0c06f0fc38ea3a282380c24cf8594649a3ce3a2bae49d9c708fa"
+    },
+    "x64-mingw-ucrt": {
+      "archive": "fullbleed-print-0.3.1-windows-x86_64.zip",
+      "sha256": "b3947fad2afbb32f1c1b7f0d72823794bee95768f58eef0963cde1365ffd2d1b",
+      "executable": "9db297704ca13e71be42717f127346c3680fb3d3650e316273fa8a70b95f2db1"
+    },
+    "x86_64-linux": {
+      "archive": "fullbleed-print-0.3.1-linux-x86_64.tar.gz",
+      "sha256": "2f4e13e57fd0db66f9d82d9dda7289859ca4a6700d5e64086126356d2540455d",
+      "executable": "11de8347f09691e195e2a1f2a2b336e382c4278ee9a012c2dbb1bb5dbf690114"
+    }
+  }
+}

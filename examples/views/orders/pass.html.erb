@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Winter sky walk · <%= h(reference) %></title>
+<style>
+@page { size: 148mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body, h1, h2, h3, p { margin: 0; padding: 0; }
+body { font: 10pt/1.4 Inter; color: #172843; }
+main { width: 148mm; height: 209.8mm; background: #fff8e8; }
+header { background: #13243f; color: #fff8e8; padding: 10mm 11mm 0; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.label { font: 600 7.2pt/1.3 Inter; letter-spacing: 1.2pt; text-transform: uppercase; }
+header .label { color: #a1ddd5; }
+h1, h2 { font-family: 'DM Serif Display'; font-weight: 400; }
+h1 { margin: 11pt 0 0; font-size: 36pt; line-height: 1.1; }
+.sky { background: #13243f; height: 54mm; }
+svg { display: block; width: 148mm; height: 54mm; }
+.date { background: #fc9d69; padding: 4mm 11mm; font-weight: 600; }
+section { padding: 9mm 11mm 0; }
+section .label { color: #356a69; }
+h2 { font-size: 19pt; margin: 2pt 0 0; }
+.count { text-align: right; }
+.details { margin-top: 7mm; padding-top: 5mm; border-top: 0.8pt solid #b2b8a8; }
+.details p { margin-top: 4pt; font-size: 9.5pt; line-height: 1.5; }
+.plan { margin-top: 8mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt; }
+.stop { border-top: 2pt solid #fc9d69; padding-top: 6pt; }
+.stop p { font-size: 9pt; margin-top: 4pt; }
+footer { margin: 10mm 11mm 0; padding-top: 5mm; border-top: 1pt dashed #758787; }
+.ref { font: 15pt 'Bebas Neue'; letter-spacing: 1.6pt; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="row label"><span>Morrow Observatory</span><span>Admit <%= h(guests) %></span></div>
+    <h1>Winter sky walk</h1>
+  </header>
+  <div class="sky">
+    <svg viewBox="0 0 592 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crescent moon over a mountaintop observatory">
+      <circle cx="418" cy="87" r="76" fill="none" stroke="#386071"/>
+      <circle cx="418" cy="87" r="58" fill="none" stroke="#386071"/>
+      <circle cx="418" cy="87" r="41" fill="#ffcb86"/>
+      <circle cx="433" cy="74" r="36" fill="#13243f"/>
+      <path d="M55 70 L136 32 L205 76 L272 49 L319 82" stroke="#63949e" fill="none"/>
+      <g fill="#fff8e8">
+        <circle cx="55" cy="70" r="3"/><circle cx="136" cy="32" r="3"/>
+        <circle cx="205" cy="76" r="4"/><circle cx="272" cy="49" r="3"/><circle cx="319" cy="82" r="3"/>
+        <circle cx="112" cy="101" r="1.5"/><circle cx="34" cy="22" r="1.5"/><circle cx="220" cy="22" r="2"/>
+        <circle cx="302" cy="19" r="1.5"/><circle cx="497" cy="97" r="2"/><circle cx="562" cy="31" r="2"/>
+        <path d="M522 47 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3Z"/>
+        <path d="M249 93 l2 7 7 2 -7 2 -2 7 -2 -7 -7 -2 7 -2Z"/>
+      </g>
+      <path d="M0 151 L74 119 115 135 163 100 248 148 311 114 380 146 491 120 541 98 592 123 V216 H0Z" fill="#447a86"/>
+      <path d="M0 137 L59 161 111 151 194 177 272 156 337 176 480 139 531 151 592 127 V216 H0Z" fill="#76b4ae"/>
+      <path d="M0 170 L110 182 204 153 300 136 395 163 450 176 592 150 V216 H0Z" fill="#23425b"/>
+      <path d="M0 202 L111 170 250 198 367 171 492 189 592 169 V216 H0Z" fill="#13243f"/>
+      <path d="M269 141 V129 A32 32 0 0 1 333 129 V141Z" fill="#ffdf9f"/>
+      <path d="M299 141 V127 Q299 106 315 101 L322 105 Q308 114 308 128 V141Z" fill="#13243f"/>
+      <path d="M265 131 H337 V137 H265Z M269 138 H333 V150 L301 154 L269 150 Z" fill="#13243f"/>
+      <path d="M280 141 H287 V148 H280Z M294 141 H301 V148 H294Z M308 141 H315 V148 H308Z" fill="#fc9d69"/>
+    </svg>
+  </div>
+  <div class="row date"><span><%= h(date) %></span><span><%= h(time) %></span></div>
+  <section>
+    <div class="row">
+      <div><p class="label">Reserved for</p><h2><%= h(holder) %></h2></div>
+      <div class="count"><p class="label">Group</p><h2><%= h(group) %></h2></div>
+    </div>
+    <div class="details">
+      <h3 class="label">Meet at the upper lodge</h3>
+      <p>Check in 15 minutes before the walk. Bring a warm layer and sturdy shoes. We provide red lights to protect your night vision.</p>
+    </div>
+    <div class="plan">
+      <div class="stop"><div class="label">7:15 PM</div><p>Lodge check-in</p></div>
+      <div class="stop"><div class="label"><%= h(time) %></div><p>Ridge walk</p></div>
+      <div class="stop"><div class="label">8:15 PM</div><p>Telescope tour</p></div>
+    </div>
+  </section>
+  <footer class="row"><span class="label">Show this pass at the lodge</span><span class="ref"><%= h(reference) %></span></footer>
+</main>
+</body>
+</html>

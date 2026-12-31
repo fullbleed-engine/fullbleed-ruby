@@ -1,0 +1,51 @@
+name: Publish Bundler source
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: publish-package-source
+
+jobs:
+  index:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '3.4'
+      - name: Check released gems against the tracked manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/gems
+          for manifest in releases/*.sha256; do
+            tag=$(basename "$manifest" .sha256)
+            gh release download "$tag" --pattern '*.gem' --dir site/gems
+          done
+          (cd site/gems && sha256sum -c ../../releases/*.sha256)
+          diff <(cat releases/*.sha256 | sort) <(cd site/gems && sha256sum *.gem | sort)
+      - name: Create static gem indexes
+        run: |
+          gem install --no-document rubygems-generate_index:1.2.0 compact_index:0.15.0
+          gem generate_index --directory site
+          (cd site && ruby ../script/index.rb)
+          cp examples/pass.png site/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+  publish:
+    needs: index
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

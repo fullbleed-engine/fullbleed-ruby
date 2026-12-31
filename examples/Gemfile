@@ -1,0 +1,2 @@
+source "https://rubygems.org"
+gem "fullbleed-pdf", "0.1.0", source: "https://fullbleed-engine.github.io/fullbleed-ruby/"

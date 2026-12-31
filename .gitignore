@@ -1,0 +1,8 @@
+/.bundle/
+/pkg/
+/site/
+/tmp/
+/vendor/
+*.gem
+*.pdf
+__pycache__/

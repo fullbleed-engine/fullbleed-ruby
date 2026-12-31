@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Fullbleed PDF for Ruby and Rails</title>
+<meta name="description" content="Add the Fullbleed PDF gem with Bundler and print an ERB view offline. Download the one-page observatory pass and edit the template.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff8e8;color:#13243f;font:18px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:clamp(26px,7vw,72px) 6%;display:grid;grid-template-columns:1.5fr 1fr;gap:6%;align-items:center}
+h1{font:normal clamp(40px,5vw,64px)/1.04 Georgia,serif;margin:.45em 0}
+small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#356a69}
+pre{background:#13243f;color:#fff8e8;padding:18px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:#225d5e;text-underline-offset:4px;font-weight:600}img{display:block;width:100%;box-shadow:0 8px 35px #13243f26}
+section{min-width:0}@media(max-width:760px){main{display:block}img{margin:32px auto 0;max-width:390px}}
+</style>
+<main>
+<section>
+<small>Fullbleed &nbsp; / &nbsp; Ruby + Rails</small>
+<h1>Print your ERB view as a PDF.</h1>
+<p>Add this line to your Gemfile and run <code>bundle install</code>. Bundler selects a local print engine for your platform.</p>
+<pre><code>gem "fullbleed-pdf", "0.1.0",
+    source: "https://fullbleed-engine.github.io/fullbleed-ruby/"</code></pre>
+<p>Use Ruby 3.2 or later on Linux, macOS or Windows. <a href="https://github.com/fullbleed-engine/fullbleed-ruby#install-with-bundler">Check supported platforms</a>.</p>
+<p><a href="https://github.com/fullbleed-engine/fullbleed-ruby/releases/download/v0.1.0/observatory-pass.zip">Get the editable pass</a> &nbsp;·&nbsp; <a href="https://github.com/fullbleed-engine/fullbleed-ruby#send-a-rails-download">Rails example</a></p>
+</section>
+<a href="https://github.com/fullbleed-engine/fullbleed-ruby/releases/download/v0.1.0/pass.pdf"><img src="pass.png" width="630" alt="Open the winter sky walk PDF with its night sky illustration and timed itinerary"></a>
+</main>
+</html>
