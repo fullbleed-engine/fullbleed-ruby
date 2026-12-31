@@ -37,7 +37,7 @@ jobs:
           - { os: ubuntu-24.04, ruby: '3.4', platform: x86_64-linux }
           - { os: ubuntu-24.04, ruby: '4.0', platform: x86_64-linux }
           - { os: ubuntu-24.04-arm, ruby: '3.4', platform: aarch64-linux }
-          - { os: macos-15, ruby: '3.4', platform: arm64-darwin }
+          - { os: macos-26, ruby: '3.4', platform: arm64-darwin }
           - { os: macos-15-intel, ruby: '3.4', platform: x86_64-darwin }
           - { os: windows-2025, ruby: '3.4', platform: x64-mingw-ucrt }
     steps:
@@ -55,7 +55,7 @@ jobs:
         shell: bash
         run: |
           gem install --local --no-document pkg/fullbleed-pdf-*-${{ matrix.platform }}.gem
-          gem install --no-document minitest:5.25.4
+          gem install --no-document minitest:5.27.0
           ruby test/pdf_test.rb
           ruby examples/pass.rb
       - name: Compare a Rails download with the encoded mail attachment and ERB file
